@@ -5,7 +5,7 @@ In a standard imaging workflow, Astrodom helps finding the best frames for image
 
 ![Astrodom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodomWF.png)
 
-During a typical the whole cycle of an astrophotography project, these are the AstroDom features:
+During the whole life cycle of a project, these are the AstroDom features:
 
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
