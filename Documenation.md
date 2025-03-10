@@ -2,6 +2,7 @@
 
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
+Refer to the above image for features that are described below.
 The first step after installing AstroDom is to create a new project.
 
 ## New Project 
