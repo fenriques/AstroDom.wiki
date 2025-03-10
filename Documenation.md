@@ -44,12 +44,12 @@ SNR: is the background signal to noise ratio.
 
 Click on an image row in the dashboard and then press 'star analysis'
 
-![Star Profile](https://github.com/fenriques/AstroDom/tree/master/astrodom/rsc/selected_star_zoom.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/selected_star_zoom.png)
 
 Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
 
 
-![Star Profile](https://github.com/fenriques/AstroDom/tree/master/astrodom/rsc/star_profile.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/star_profile.png)
 
 If most of the stars have bad shapes or too few stars are detected,  the parameters in the upper part of the window can help fine tuning the fitting algorithm.
 - Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). Leave the default values, change only after fine tuning the other params.
