@@ -25,8 +25,13 @@ The 'date' is used only for sorting projects.
 
 'Status' is used as a filter for 'active'/'archived' projects. Only active projects are shown in the 'current project' selection for better readability. Pushing the 'Archive' button toggles the archive / active projects in the dashboard.
 
+![AstroDom Projects](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/projects.png)
+
+
 ## Edit Project
-When the base folder of an existing project is changed, any sync operation will be done on this new folder. Data in the database could be deleted but no files are removed from the file system
+When the base folder of an existing project is changed, any sync operation will be done on this new folder. Data in the database could be deleted but no files are removed from the file system.
+
+When a project is deleted by the user, the records from the database will be cancelled but not file on the filesystem will be deleted.
 
 ## Sync
 
@@ -34,6 +39,8 @@ AstroDom keeps its internal database and thus the dashboard, synced with the bas
 This is what happens pressing 'sync':
 - If there are new files in the base folder, they will be parsed and added to the database and shown in the dashboard.
 - If files are removed/ deleted from the base folder, they will be canceled from AstroDom database and dashboard.
+
+![AstroDom Sync](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/sync_confirmation.png)
 
 Additionally, when the sync button is pressed, a confirmation of the syncing behavior is presented:
 - YES will compute again the images data like FWHM, Eccentricity etc. Requires more time.
