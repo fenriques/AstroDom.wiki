@@ -31,7 +31,7 @@ The 'date' is used only for sorting projects.
 ## Edit Project
 When the base folder of an existing project is changed, any sync operation will be done on this new folder. Data in the database could be deleted but no files are removed from the file system.
 
-When a project is deleted by the user, the records from the database will be cancelled but not file on the filesystem will be deleted.
+When a project is deleted by the user, the records from the database will be cancelled but no file on the filesystem will be deleted.
 
 ## Sync
 
@@ -77,6 +77,8 @@ If most of the stars have bad shapes or too few stars are detected,  the paramet
 - Image bit depth: 16bit. Should be always like this even if the camera is not 16bit.
 - Bin according to your image.
 
+![AstroDom Star Analysis](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_analysis.png)
+
 Then the useful parameters:
 - Lower the threshold if few stars are detected, but too low values will allow stars that are too close to the noise floor.
 - Radius, increase it if the star profile is cropped by the box edges.
@@ -84,8 +86,40 @@ Then the useful parameters:
 
 ## Charts
 Four plots for the selected images are presented in a new window.
+
 Zoom and panning should allow to inspect the data better.
+
 The red dotted line is the current threshold.
 
 ![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/charts.png)
+
+## Image Preview / Blink and FITS Keywords
+
+When a row is clicked (not just selected), the right panel shows a preview of the image and a list of fits keywords.
+The controls allow to zoom in and pan the image. 
+
+## Rejection Threshold
+
+In the controls section, there are four edit boxes: FWHM, Eccentricity, SNR and Alt.
+These values are used as selection criteria for image rejections, when the 'Apply' button is pressed the dashboard is updated according to these limits.
+
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/thresholds.png)
+
+A mark is appended at the beginning of the row that matches the rejection limits. Even if only one parameter is below the threshold, the image is marked as (to be) rejected (OR operator).
+
+## File operations
+
+The goal of this widget is to remove (move or delete) files that are not worth processing.
+If at least one image is selected in the previous step, the corresponding file can be moved to a new directory or deleted.
+
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/file_operations.png)
+
+**File are deleted from the database AND from the filesystem without any backup**
+
+## Archive
+
+When a project is completed and the image published, it could be a good idea to zip the files to save space on disk.
+AstroDom archive allows to 'detach' the image files from the records in the database. Some feature will not be available anymore (sync, preview, star analysis, file operations) because the files are in another structure (zip file) but the data in the dashboard are still available.
+
+From 'edit projects' change the project status to 'Archived' then the 'Archive' button toggle between active and archived projects.
 
