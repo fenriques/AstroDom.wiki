@@ -1,5 +1,12 @@
 # AstroDom Manual
 
+AstroDom is a culling tool for deep sky imaging sessions and an archive for cataloging images.  
+In a standard imaging workflow, Astrodom helps finding the best frames for image processing and stores the information about a target that can be retrieved at any time.
+
+![Astrodom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodomWF.png)
+
+During a typical the whole cycle of an astrophotography project, these are the AstroDom features:
+
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
 Refer to the above image for features that are described below, while the image below shows the sections in the main window:
