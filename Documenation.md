@@ -38,6 +38,8 @@ The star detection algorithm looks for stars in an image using the DAOFIND ([Ste
 Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
 The absolute value differs from Pixinsight Eccentricity but the relative values are matching.  
 
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/PIvsAD.png)
+
 FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussianPRF] https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF) model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. The initial guess for the flux is the sum of the pixel values within the fitting region
 
 SNR: is the background signal to noise ratio.
