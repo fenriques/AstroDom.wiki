@@ -1,4 +1,4 @@
-# ASTRODOM Manual
+# AstroDom Manual
 
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
@@ -6,7 +6,7 @@ The first step after installing AstroDom is to create a new project.
 
 ## New Project 
 The root container for data in AstroDom is a project, that is what identifies an imaging target. E.g. 'M 42', or 'Orion Nebula'.
-In case of a multitarget project, for example a mosaic, the project name should be the whole target. E.g. 'M31 Mosaic'. The panels will be separated in the daschboard.
+In case of a multitarget project, for example a mosaic, the project name should be the whole target. E.g. 'M31 Mosaic'. The panels will be separated in the dashboard.
 
 The 'base folder' is the the folder under which all the images in the project are saved. AstroDom will search in any subfolder.
 
@@ -31,19 +31,19 @@ Additionally, when the sync button is pressed, a confirmation of the syncing beh
 ## Star Analysis
 The goal of this tool is to find the correct parameters to detect the 'best' stars that are then used to calculate FWHM, eccentricity and SNR. 
 
-Click on an image row in the dashboard and then press 'star analysis'. 
-Press 'Analyze Image' and see what happens, click then on the single rows (stars) in the left table to see the shape of a star, the more gaussian the better of course. Something like this:
-image.png
+Click on an image row in the dashboard and then press 'star analysis'
+Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
 
+If most of the stars have bad shapes or too few stars are detected,  the parameters in the upper part of the window can help fine tuning the fitting algorithm.
+- Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). Leave the default values, change only after fine tuning the other params.
+- Image bit depth: 16bit. Should be always like this even if the camera is not 16bit.
+- Bin according to your image.
 
-If many of the stars have bad shapes or too few stars are detected you can fine tune the parameters in the upper part of the window.
-- Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). # stars leave 30
-- Image bit depth: 16bit. Should be always like this
-- Binning according to your image.
 Then the useful parameters:
-- Lower the threshold if too few stars are detected. Too low and the stars will be too close to the noise level.
-- Radius, increase it if the stars are cropped by the box size.
-- Saturation (clipping) threshold. If the brightest stars shape is flat at the top, lower it.  I find that 95 is good for me.
+- Lower the threshold if few stars are detected, but too low values will allow stars that are too close to the noise floor.
+- Radius, increase it if the star profile is cropped by the box edges.
+- Saturation (clipping) threshold. If the brightest stars shape is flat at the top, lower it. 
+
 ## Charts
 Four plots for the selected images are presented in a new window.
 Zoom and panning should allow to inspect the data better.
