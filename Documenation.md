@@ -3,6 +3,7 @@
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
 Refer to the above image for features that are described below.
+
 The first step after installing AstroDom is to create a new project.
 
 ## New Project 
@@ -30,7 +31,16 @@ Additionally, when the sync button is pressed, a confirmation of the syncing beh
 - NO files that are already in the database will be skipped. It saves time.
 
 ## Star Analysis
-The goal of this tool is to find the correct parameters to detect the 'best' stars that are then used to calculate FWHM, eccentricity and SNR. 
+The goal of this tool is to find the correct parameters to detect the 'best' stars that are then used to calculate FWHM, eccentricity and SNR.
+ 
+The star detection algorithm looks for stars in an image using the DAOFIND ([Stetson 1987](https://ui.adsabs.harvard.edu/abs/1987PASP...99..191S/abstract)) algorithm.
+
+Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
+The absolute value differs from Pixinsight Eccentricity but the relative values are matching.  
+
+FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussianPRF] https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF) model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. The initial guess for the flux is the sum of the pixel values within the fitting region
+
+SNR: is the background signal to noise ratio.
 
 Click on an image row in the dashboard and then press 'star analysis'
 Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
