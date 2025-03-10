@@ -29,7 +29,21 @@ Additionally, when the sync button is pressed, a confirmation of the syncing beh
 - NO files that are already in the database will be skipped. It saves time.
 
 ## Star Analysis
+The goal of this tool is to find the correct parameters to detect the 'best' stars that are then used to calculate FWHM, eccentricity and SNR. 
 
+Click on an image row in the dashboard and then press 'star analysis'. 
+Press 'Analyze Image' and see what happens, click then on the single rows (stars) in the left table to see the shape of a star, the more gaussian the better of course. Something like this:
+image.png
+
+
+If many of the stars have bad shapes or too few stars are detected you can fine tune the parameters in the upper part of the window.
+- Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). # stars leave 30
+- Image bit depth: 16bit. Should be always like this
+- Binning according to your image.
+Then the useful parameters:
+- Lower the threshold if too few stars are detected. Too low and the stars will be too close to the noise level.
+- Radius, increase it if the stars are cropped by the box size.
+- Saturation (clipping) threshold. If the brightest stars shape is flat at the top, lower it.  I find that 95 is good for me.
 ## Charts
 Four plots for the selected images are presented in a new window.
 Zoom and panning should allow to inspect the data better.
