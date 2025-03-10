@@ -3,15 +3,15 @@
 AstroDom is a culling tool for deep sky imaging sessions and an archive for cataloging images.  
 In a standard imaging workflow, Astrodom helps finding the best frames for image processing and stores the information about a target that can be retrieved at any time.
 
-![Astrodom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodomWF.png)
+![Astrodom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/astrodomWF.png)
 
 During the whole life cycle of a project, these are the AstroDom features:
 
-![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
+![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/astrodom_worflow.png)
 
 Refer to the above image for features that are described below, while the image below shows the sections in the main window:
 
-![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/main_window.png)
+![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/main_window.png)
 
 ## New Project 
 The first step after installing AstroDom is to create a new project.
@@ -53,7 +53,7 @@ These are the features of the analysis:
 The initial guess for the flux is the sum of the pixel values within the fitting region.
 The absolute values could differ from Pixinsight but the relative behavior among sources is the same:
 
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/PIvsAD.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/PIvsAD.png)
 
 * SNR: is the background signal to noise ratio.
 
@@ -62,8 +62,8 @@ Click on an image row in the dashboard and then press 'star analysis'
 
 Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
 
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/selected_star_zoom.png)
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/star_profile.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/selected_star_zoom.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_profile.png)
 
 If most of the stars have bad shapes or too few stars are detected,  the parameters in the upper part of the window can help fine tuning the fitting algorithm.
 - Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). Leave the default values, change only after fine tuning the other params.
@@ -80,5 +80,5 @@ Four plots for the selected images are presented in a new window.
 Zoom and panning should allow to inspect the data better.
 The red dotted line is the current threshold.
 
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/charts.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/charts.png)
 
