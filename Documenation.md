@@ -65,6 +65,7 @@ Then the useful parameters:
 ## Charts
 Four plots for the selected images are presented in a new window.
 Zoom and panning should allow to inspect the data better.
-The red dotted line is the current threshold
+The red dotted line is the current threshold.
+
 ![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/charts.png)
 
