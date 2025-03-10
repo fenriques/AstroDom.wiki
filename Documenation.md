@@ -2,11 +2,13 @@
 
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/astrodom_worflow.png)
 
-Refer to the above image for features that are described below.
+Refer to the above image for features that are described below, while the image below shows the sections in the main window:
 
-The first step after installing AstroDom is to create a new project.
+![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/main_window.png)
 
 ## New Project 
+The first step after installing AstroDom is to create a new project.
+
 The root level for data in AstroDom is a project, that is what identifies an imaging target. E.g. 'M 42', or 'Orion Nebula'.
 In case of a multitarget project, for example a mosaic, the project name should be the whole target. E.g. 'M31 Mosaic'. The panels will be separated in the dashboard.
 
@@ -31,18 +33,22 @@ Additionally, when the sync button is pressed, a confirmation of the syncing beh
 - NO files that are already in the database will be skipped. It saves time.
 
 ## Star Analysis
-The goal of this tool is to find the correct parameters to detect the 'best' stars that are then used to calculate FWHM, eccentricity and SNR.
- 
-The star detection algorithm looks for stars in an image using the DAOFIND ([Stetson 1987](https://ui.adsabs.harvard.edu/abs/1987PASP...99..191S/abstract)) algorithm.
+If the sync process fails in finding reliable values for FWHM, Eccentricity and SNR, this tool could help finding the best configuration of the fitting algorithm.
 
-Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
-The absolute value differs from Pixinsight Eccentricity but the relative values are matching.  
+In comparison with PI, AstroDom parses a much smaller set of stars while focusing more on the quality of sources.
+
+The star detection algorithm looks for stars in an image using the DAOFIND ([Stetson 1987](https://ui.adsabs.harvard.edu/abs/1987PASP...99..191S/abstract)) algorithm and fits the PSF of a number of sources in the image.
+
+These are the features of the analysis:
+* Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
+
+* FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussianPRF] https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF) model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. 
+The initial guess for the flux is the sum of the pixel values within the fitting region.
+The absolute values could differ from Pixinsight but the relative behavior among sources is the same:
 
 ![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/PIvsAD.png)
 
-FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussianPRF] https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF) model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. The initial guess for the flux is the sum of the pixel values within the fitting region
-
-SNR: is the background signal to noise ratio.
+* SNR: is the background signal to noise ratio.
 
 Click on an image row in the dashboard and then press 'star analysis'
 
