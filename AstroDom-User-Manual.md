@@ -55,28 +55,28 @@ The star detection algorithm looks for stars in an image using the DAOFIND ([Ste
 These are the features of the analysis:
 * Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
 
+* SNR: is the background signal to noise ratio.
+
 * FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussian PRF](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF)  model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. 
 The initial guess for the flux is the sum of the pixel values within the fitting region.
 The absolute values could differ from Pixinsight but the relative behavior among sources is the same:
 
-
-* SNR: is the background signal to noise ratio.
-
-Click on an image row in the dashboard and then press 'star analysis'
 ![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/PIvsAD.png)
 
+Click on an image row in the dashboard, press 'star analysis' and the star analysis widget will open in a new window.
 
 Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
 
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/selected_star_zoom.png)
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_profile.png)
+![AstroDom Star Analysis](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_analysis.png)
 
 If most of the stars have bad shapes or too few stars are detected,  the parameters in the upper part of the window can help fine tuning the fitting algorithm.
 - Crop Factor and # Stars are there for performance reason, the higher the crop factor the fastest (low crop factor can even crash the system). Leave the default values, change only after fine tuning the other params.
 - Image bit depth: 16bit. Should be always like this even if the camera is not 16bit.
 - Bin according to your image.
 
-![AstroDom Star Analysis](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_analysis.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/selected_star_zoom.png)
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/star_profile.png)
+
 
 Then the useful parameters:
 - Lower the threshold if few stars are detected, but too low values will allow stars that are too close to the noise floor.
