@@ -4,7 +4,7 @@ In a standard imaging workflow, Astrodom helps finding the best frames for image
 
 ![Astrodom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/astrodomWF.png)
 
-During the whole life cycle of a project, these are the AstroDom features:
+During the whole life cycle of a project, AstroDom supports with these features:
 
 ![AstroDom Workflow](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/astrodom_worflow.png)
 
@@ -55,15 +55,15 @@ The star detection algorithm looks for stars in an image using the DAOFIND ([Ste
 These are the features of the analysis:
 * Roundness: object roundness based on marginal Gaussian fits, measures the ratio of the difference in the height of the best fitting Gaussian function in x minus the best fitting Gaussian function in y, divided by the average of the best fitting Gaussian functions in x and y. A circular source will have a zero roundness. A source extended in x or y will have a negative or positive roundness, respectively.
 
-* FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussianPRF] https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF) model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. 
+* FWHM:The source(s) are fit using the [fit_2dgaussian()](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.fit_2dgaussian.html#photutils.psf.fit_2dgaussian) function, which uses a [CircularGaussian PRF](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.CircularGaussianPRF.html#photutils.psf.CircularGaussianPRF)  model with the [PSFPhotometry](https://photutils.readthedocs.io/en/2.0.2/api/photutils.psf.PSFPhotometry.html#photutils.psf.PSFPhotometry) class. 
 The initial guess for the flux is the sum of the pixel values within the fitting region.
 The absolute values could differ from Pixinsight but the relative behavior among sources is the same:
 
-![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/PIvsAD.png)
 
 * SNR: is the background signal to noise ratio.
 
 Click on an image row in the dashboard and then press 'star analysis'
+![Star Profile](https://github.com/fenriques/AstroDom/blob/master/astrodom/rsc/docs/PIvsAD.png)
 
 
 Press 'Analyze Image', wait for about 10s  and see the results in the table; clicking on table rows a view of the star profile is plotted on the right panel. Check the shape of a star, the more gaussian the better of course.
